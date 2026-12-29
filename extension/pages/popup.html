@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard AI</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="popup">
+        <header class="header">
+            <div class="brand">
+                <span class="brand-mark">P.</span>
+                <div>
+                    <h1>PhishGuard <span>AI</span></h1>
+                    <p>LINK INTELLIGENCE</p>
+                </div>
+            </div>
+            <span class="status-dot" title="Extension ready"></span>
+        </header>
+
+        <section class="intro">
+            <p class="eyebrow">01 / INSPECTION</p>
+            <h2>Look closer.<br>Browse safer.</h2>
+            <p class="description">
+                Inspect a link for suspicious patterns before you visit.
+            </p>
+        </section>
+
+        <form id="scanForm">
+            <label for="urlInput">WEBSITE ADDRESS</label>
+            <input
+                type="url"
+                id="urlInput"
+                placeholder="https://example.com"
+                required
+            >
+            <button type="submit" id="scanButton">
+                Analyse URL <span>↗</span>
+            </button>
+        </form>
+
+        <section id="result" class="result hidden" aria-live="polite">
+            <p class="eyebrow">ANALYSIS RESULT</p>
+            <h2 id="verdict">Awaiting inspection</h2>
+            <p id="score"></p>
+            <ul id="explanations"></ul>
+        </section>
+
+        <footer>
+            <span>PHISHGUARD AI</span>
+            <span>URL-BASED ANALYSIS</span>
+        </footer>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+</html>

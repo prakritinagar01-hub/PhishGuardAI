@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="PhishGuard AI helps identify suspicious URLs through explainable security analysis."
+    >
+
+    <title>PhishGuard AI — URL Security</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="/" class="brand">
+            <span class="brand-mark">P.</span>
+            <span>PhishGuard AI</span>
+        </a>
+
+        <div class="topbar-actions">
+    <span class="topbar-label">URL SECURITY / 01</span>
+
+    <button
+        type="button"
+        id="adminLoginButton"
+        class="admin-login-button"
+    >
+        Admin login
+    </button>
+
+    <button
+        type="button"
+        id="adminLogoutButton"
+        class="admin-login-button"
+        hidden
+    >
+        Log out
+    </button>
+</div>
+    </header>
+
+    <main class="main-content">
+        <section id="adminLoginPanel" class="admin-login-panel" hidden>
+    <div class="login-panel-content">
+        <p class="eyebrow">RESTRICTED ACCESS</p>
+        <h2>Admin sign in</h2>
+        <p>Sign in to manage domain lists, review reports and access scan history.</p>
+
+        <form id="adminLoginForm">
+            <label for="adminUsername">Username</label>
+            <input
+                type="text"
+                id="adminUsername"
+                value="admin"
+                autocomplete="username"
+                required
+            >
+
+            <label for="adminPassword">Password</label>
+            <input
+                type="password"
+                id="adminPassword"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="adminSubmitButton">
+                Sign in
+            </button>
+
+            <p id="adminLoginMessage" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+</section>
+
+        <section class="intro">
+            <p class="eyebrow">LINK INTELLIGENCE</p>
+
+            <h1>Trust starts<br>with a closer look.</h1>
+
+            <p class="intro-text">
+                Inspect a URL for suspicious patterns before you visit.
+                Get a clear verdict with reasons behind every finding.
+            </p>
+        </section>
+
+        <section class="scanner" aria-labelledby="scanner-title">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / INSPECTION</p>
+                    <h2 id="scanner-title">Analyse a URL</h2>
+                </div>
+
+                <span class="engine-status">
+                    <span class="status-dot"></span>
+                    ENGINE READY
+                </span>
+            </div>
+
+            <form id="scanForm">
+                <label for="urlInput">Website address</label>
+
+                <div class="input-group">
+                    <input
+                        type="url"
+                        id="urlInput"
+                        placeholder="https://example.com"
+                        autocomplete="url"
+                        required
+                    >
+
+                    <button type="submit" id="scanButton">
+                        Analyse URL <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </form>
+
+            <p class="privacy-note">
+                URL-based analysis. Suspicious links are not opened.
+            </p>
+
+            <div
+                id="resultSection"
+                class="result-section"
+                aria-live="polite"
+                hidden
+            >
+                <p class="eyebrow">02 / ANALYSIS RESULT</p>
+                <h2 id="resultMessage">Analysis result</h2>
+                <div id="featureResults" class="feature-results"></div>
+
+<p class="analysis-disclaimer">
+    PhishGuard AI experimental model • URL-based analysis only. Results are not a guarantee of safety.
+</p>
+            </div>
+
+        </section>
+        <div id="adminDashboard" hidden>
+        <div class="section-heading overview-heading">
+    <div>
+        <p class="eyebrow">02 / OVERVIEW</p>
+        <h2>Security at a glance</h2>
+    </div>
+</div>
+
+        <section class="stats-section" aria-label="Scan statistics">
+
+    <div class="stat-card">
+        <p class="eyebrow">TOTAL SCANS</p>
+        <h2 id="totalScans">—</h2>
+        <p class="stat-description">URLs analysed</p>
+    </div>
+
+    <div class="stat-card">
+        <p class="eyebrow">PHISHING DETECTED</p>
+        <h2 id="phishingScans">—</h2>
+        <p class="stat-description">Suspicious verdicts</p>
+    </div>
+
+    <div class="stat-card">
+        <p class="eyebrow">LEGITIMATE</p>
+        <h2 id="legitimateScans">—</h2>
+        <p class="stat-description">Legitimate verdicts</p>
+    </div>
+
+</section>
+<section class="domain-section" aria-labelledby="domain-title">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">03 / DOMAIN CONTROL</p>
+            <h2 id="domain-title">Domain management</h2>
+        </div>
+        <button type="button" id="refreshDomains" class="refresh-button">
+            Refresh ↻
+        </button>
+    </div>
+
+    <form id="domainForm" class="domain-form">
+        <div class="domain-input-group">
+            <label for="domainInput">Website domain</label>
+            <input
+                type="text"
+                id="domainInput"
+                placeholder="e.g. example.com"
+                required
+            >
+        </div>
+
+        <div class="domain-input-group">
+            <label for="domainListType">List type</label>
+            <select id="domainListType">
+                <option value="allow">Allowlist</option>
+                <option value="block">Blocklist</option>
+            </select>
+        </div>
+
+        <button type="submit" id="addDomainButton">
+            Add domain
+        </button>
+    </form>
+
+    <div id="domainMessage" role="status" aria-live="polite"></div>
+
+    <div id="domainListContainer" class="domain-list-container">
+        <p class="history-empty">Loading domains...</p>
+    </div>
+</section>
+              
+<!-- FALSE-POSITIVE REVIEW QUEUE -->
+<section class="reports-section" aria-labelledby="reports-title">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">04 / REVIEW QUEUE</p>
+            <h2 id="reports-title">False-positive reports</h2>
+        </div>
+
+        <button type="button" id="refreshReports" class="refresh-button">
+            Refresh ↻
+        </button>
+    </div>
+
+    <div id="reportsContainer" class="reports-container">
+        <p class="history-empty">Loading reports...</p>
+    </div>
+</section>
+
+<!-- RECENT ACTIVITY -->
+<section class="history-section" aria-labelledby="history-title">
+    <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">05 / ACTIVITY</p>
+                    <h2 id="history-title">Recent inspections</h2>
+                </div>
+
+                <button type="button" id="refreshHistory" class="refresh-button">
+                    Refresh ↻
+                </button>
+            </div>
+
+            <div id="historyContainer" class="history-container" aria-live="polite">
+                <p class="history-empty">Loading scan history...</p>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <span>PHISHGUARD AI</span>
+            <span>EXPLAINABLE URL SECURITY</span>
+        </footer>
+
+        </div>
+    </main>
+<script src="/static/script.js" defer></script>
+</body>
+</html>

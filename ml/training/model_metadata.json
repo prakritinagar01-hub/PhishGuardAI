@@ -1,0 +1,66 @@
+{
+    "model_name": "PhishGuard AI URL Classifier",
+    "version": "0.1.0",
+    "algorithm": "RandomForestClassifier",
+    "framework": "scikit-learn",
+    "status": "experimental_baseline",
+    "features": [
+        "url_length",
+        "url_entropy",
+        "domain_length",
+        "subdomain_count",
+        "path_length",
+        "dot_count",
+        "hyphen_count",
+        "at_count",
+        "has_at_symbol",
+        "encoded_char_count",
+        "has_punycode",
+        "suspicious_tld",
+        "question_mark_count",
+        "equal_count",
+        "digit_count",
+        "has_ip_address",
+        "has_https",
+        "has_shortener",
+        "brand_lookalike_count",
+        "suspicious_word_count"
+    ],
+    "generated_at": "2026-12-28T13:26:37.576643+00:00",
+    "dataset": {
+        "total_records": 470,
+        "phishing_records": 235,
+        "legitimate_reference_records": 235,
+        "unique_registered_domains": 326
+    },
+    "evaluation": {
+        "split_strategy": "GroupShuffleSplit",
+        "training_samples": 391,
+        "testing_samples": 79,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "confusion_matrix": [
+            [
+                49,
+                0
+            ],
+            [
+                0,
+                30
+            ]
+        ],
+        "classification_labels": {
+            "0": "legitimate",
+            "1": "phishing"
+        },
+        "independently_validated": false
+    },
+    "limitations": [
+        "Dataset source bias",
+        "Small evaluation dataset",
+        "Tranco records are unverified reference candidates",
+        "Not validated for real-world detection"
+    ]
+}

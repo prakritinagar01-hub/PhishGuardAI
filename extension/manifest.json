@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "PhishGuard AI",
+  "version": "0.2.0",
+  "description": "Inspect suspicious links with explainable URL-based phishing detection.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pages/warning.html",
+        "pages/warning.css",
+        "pages/warning.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "PhishGuard AI",
+    "default_popup": "pages/popup.html"
+  }
+}

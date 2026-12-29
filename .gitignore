@@ -1,0 +1,31 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Model and temporary files
+.pytest_cache/
+.coverage
+
+# Large training datasets and generated data
+ml/datasets/**/*.csv
+ml/datasets/**/*.zip
+ml/datasets/**/*.txt
+
+# Python cache
+**/__pycache__/

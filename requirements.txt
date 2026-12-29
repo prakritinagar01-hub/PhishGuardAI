@@ -1,0 +1,15 @@
+
+fastapi
+uvicorn[standard]
+scikit-learn
+pandas
+numpy
+joblib
+sqlalchemy
+pydantic-settings
+python-dotenv
+httpx
+pytest
+
+itsdangerous
+slowapi

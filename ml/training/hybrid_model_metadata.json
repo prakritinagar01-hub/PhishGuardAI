@@ -1,0 +1,72 @@
+{
+    "model_name": "PhishGuard AI Hybrid URL Classifier",
+    "version": "0.2.0",
+    "algorithm": "Character TF-IDF + Logistic Regression",
+    "status": "experimental",
+    "features": [
+        "url_length",
+        "url_entropy",
+        "domain_length",
+        "subdomain_count",
+        "path_length",
+        "dot_count",
+        "hyphen_count",
+        "at_count",
+        "has_at_symbol",
+        "encoded_char_count",
+        "has_punycode",
+        "suspicious_tld",
+        "question_mark_count",
+        "equal_count",
+        "digit_count",
+        "has_ip_address",
+        "has_https",
+        "has_shortener",
+        "brand_lookalike_count",
+        "suspicious_word_count"
+    ],
+    "text_features": {
+        "analyzer": "char",
+        "ngram_range": [
+            3,
+            5
+        ],
+        "max_features": 100000
+    },
+    "generated_at": "2026-12-29T07:13:30.623868+00:00",
+    "dataset": {
+        "total_records": 235362,
+        "legitimate_records": 134850,
+        "phishing_records": 100512
+    },
+    "evaluation": {
+        "split_strategy": "GroupShuffleSplit by hostname",
+        "training_samples": 186584,
+        "testing_samples": 48778,
+        "accuracy": 0.9965353233014884,
+        "precision": 0.9997227484866689,
+        "recall": 0.9925222497476833,
+        "f1_score": 0.9961094868666406,
+        "confusion_matrix": [
+            [
+                26974,
+                6
+            ],
+            [
+                163,
+                21635
+            ]
+        ],
+        "classification_labels": {
+            "0": "legitimate",
+            "1": "phishing"
+        },
+        "independently_validated": false
+    },
+    "limitations": [
+        "Dataset labels may contain noise",
+        "Evaluation uses a single grouped holdout split",
+        "Hostname grouping does not guarantee independence between related domains",
+        "Real-world performance is not independently validated"
+    ]
+}

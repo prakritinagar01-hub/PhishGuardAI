@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Warning | PhishGuard AI</title>
+    <link rel="stylesheet" href="warning.css">
+</head>
+<body>
+    <main class="warning-card">
+        <header class="header">
+            <div class="brand">
+                <span class="brand-mark">P.</span>
+                <div>
+                    <h1>PhishGuard <span>AI</span></h1>
+                    <p>LINK INTELLIGENCE</p>
+                </div>
+            </div>
+            <span class="status-label">SECURITY ALERT</span>
+        </header>
+
+        <section class="warning-content">
+            <div class="alert-icon" aria-hidden="true">!</div>
+
+            <p class="eyebrow">THREAT DETECTED / 01</p>
+            <h2>Stop. This link looks suspicious.</h2>
+
+            <p class="description">
+                PhishGuard AI identified patterns commonly associated
+                with phishing links. We recommend that you do not continue.
+            </p>
+
+            <div class="url-panel">
+                <span>FLAGGED ADDRESS</span>
+                <p id="flaggedUrl">Loading URL...</p>
+            </div>
+
+            <div class="score-panel">
+                <span>PHISHING PROBABILITY</span>
+                <strong id="riskScore">--%</strong>
+            </div>
+
+            <section class="reasons">
+                <h3>Why this link was flagged</h3>
+                <ul id="reasonList"></ul>
+            </section>
+
+            <div class="actions">
+                <button id="backButton" class="primary-button">
+                    Go back to safety
+                </button>
+                <button id="continueButton" class="secondary-button">
+                    Continue anyway
+                </button>
+            </div>
+
+            <p class="caution">
+                Continuing may expose your information or account to risk.
+            </p>
+        </section>
+
+        <footer>
+            <span>PHISHGUARD AI</span>
+            <span>STAY ALERT. STAY PROTECTED.</span>
+        </footer>
+    </main>
+
+    <script src="warning.js"></script>
+</body>
+</html>
