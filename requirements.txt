@@ -13,3 +13,4 @@ pytest
 
 itsdangerous
 slowapi
+psycopg[binary]
