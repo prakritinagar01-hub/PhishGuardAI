@@ -29,3 +29,5 @@ ml/datasets/**/*.txt
 
 # Python cache
 **/__pycache__/
+.neon
+node_modules/
