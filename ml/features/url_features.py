@@ -138,8 +138,8 @@ def extract_url_features(url: str) -> dict:
         "path_length": len(path),
         "dot_count": url.count("."),
         "hyphen_count": url.count("-"),
-        "at_count": url.count("@"),
-        "has_at_symbol": int("@" in url),
+        "has_at_symbol": int("@" in parsed_url.netloc),
+        "at_count": parsed_url.netloc.count("@"),
         "encoded_char_count": len(re.findall(r"%[0-9a-fA-F]{2}", url)),
         "has_punycode": int("xn--" in domain),
         "suspicious_tld": int(tld in {
@@ -151,12 +151,15 @@ def extract_url_features(url: str) -> dict:
         "has_ip_address": int(is_ip_address(domain)),
         "has_https": int(parsed_url.scheme.lower() == "https"),
         "has_shortener": int(
-            any(shortener in domain for shortener in [
-                "bit.ly", "tinyurl.com", "t.co",
-                "goo.gl", "is.gd", "buff.ly",
-                "ow.ly", "rebrand.ly"
-            ])
-        ),
+    any(
+        domain == shortener or domain.endswith("." + shortener)
+        for shortener in [
+            "bit.ly", "tinyurl.com", "t.co",
+            "goo.gl", "is.gd", "buff.ly",
+            "ow.ly", "rebrand.ly"
+        ]
+    )
+),
         "brand_lookalike_count": brand_lookalike_count,
         "suspicious_word_count": len(
     re.findall(
