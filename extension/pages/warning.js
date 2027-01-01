@@ -61,6 +61,21 @@ continueButton.addEventListener("click", () => {
     );
 
     if (confirmed && flaggedUrl) {
-        window.location.href = flaggedUrl;
+        chrome.runtime.sendMessage(
+            {
+                type: "ALLOW_ONCE",
+                url: flaggedUrl
+            },
+            (response) => {
+                if (chrome.runtime.lastError) {
+                    console.error(chrome.runtime.lastError.message);
+                    return;
+                }
+
+                if (response?.success) {
+                    window.location.href = flaggedUrl;
+                }
+            }
+        );
     }
 });

@@ -1,4 +1,5 @@
 let scanning = false;
+console.log("PhishGuard content script loaded:", window.location.href);
 
 document.addEventListener(
     "click",
@@ -26,6 +27,10 @@ document.addEventListener(
         if (!["http:", "https:"].includes(parsedURL.protocol)) {
             return;
         }
+        // Allow websites to handle their own internal navigation
+if (parsedURL.origin === window.location.origin) {
+    return;
+}
 
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -39,6 +44,7 @@ document.addEventListener(
             },
             (response) => {
                 scanning = false;
+                console.log("PhishGuard content received response:", response);
 
                 if (chrome.runtime.lastError || !response?.success) {
                     alert("PhishGuard could not verify this link. Navigation was stopped for your safety.");

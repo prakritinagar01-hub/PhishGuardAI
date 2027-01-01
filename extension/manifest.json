@@ -3,13 +3,14 @@
   "name": "PhishGuard AI",
   "version": "0.2.0",
   "description": "Inspect suspicious links with explainable URL-based phishing detection.",
-  "permissions": [
+ "permissions": [
     "storage",
-    "activeTab"
-  ],
+    "activeTab",
+    "webNavigation"
+],
   "host_permissions": [
-    "http://127.0.0.1:8000/*"
-  ],
+  "https://phishguardai-acr1.onrender.com/*"
+],
   "background": {
     "service_worker": "background.js"
   },
