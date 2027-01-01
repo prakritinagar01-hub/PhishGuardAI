@@ -16,6 +16,15 @@ PhishGuard AI analyses URLs for suspicious patterns without visiting or opening 
 - **Security Controls:** Admin session authentication and API rate limiting.
 - **Database:** PostgreSQL with SQLAlchemy.
 
+## Live Deployment
+
+- **Backend API:** https://phishguardai-acr1.onrender.com
+- **API Documentation:** https://phishguardai-acr1.onrender.com/docs
+- **Analysis Endpoint:** `POST /api/analyze`
+- **GitHub Repository:** https://github.com/prakritinagar01-hub/PhishGuardAI
+
+The browser extension is configured to communicate with the deployed Render backend.
+
 ## Architecture
 
 ```text
@@ -63,6 +72,17 @@ Detailed reports:
 - [Model Evaluation](docs/model-evaluation.md)
 - [Model Card](docs/model_card.md)
 
+### Real-world Testing Results
+
+Manual testing of the deployed API on January 1, 2027:
+
+| URL | Observed Verdict | Expected Verdict |
+|---|---|---|
+| https://www.wikipedia.org/ | Legitimate | Legitimate |
+| https://github.com/ | Phishing | Legitimate |
+| ChatGPT conversation URL | Phishing | Legitimate |
+
+The results reveal false positives on some legitimate websites. Experimental dataset metrics should not be interpreted as guaranteed real-world performance. Further independent evaluation and model improvements are required.
 ## Project Structure
 
 ```text
@@ -157,15 +177,18 @@ The API returns a verdict, phishing probability, model version and available exp
 
 ## Browser Extension Setup
 
-1. Start the FastAPI backend locally.
-2. Open `chrome://extensions/` in your browser.
-3. Enable **Developer mode**.
-4. Click **Load unpacked**.
-5. Select the repository's `extension` folder.
-6. Keep the backend available at `http://127.0.0.1:8000`.
+1. Open `chrome://extensions/` in Google Chrome.
+2. Enable **Developer mode**.
+3. Click **Load unpacked**.
+4. Select the repository's `extension` folder.
+5. Ensure PhishGuard AI is enabled.
+6. Visit a website and test a link or use the extension popup to analyse a URL.
 
-The extension currently uses the local development API. Deployment requires updating the API endpoint and extension host permissions.
+The extension is configured to use the deployed Render API.
 
+For local backend testing, update the API endpoint and corresponding host permissions in the extension configuration.
+
+**Note:** Direct navigation scanning may redirect a flagged destination after navigation has started.
 ## Run Tests
 
 ```powershell
@@ -174,11 +197,12 @@ python -m pytest -v
 
 ## Current Limitations
 
-- The classifier is experimental and requires independent real-world validation.
-- The extension currently targets the local development API.
+- The classifier can produce false positives on legitimate websites.
+- Independent real-world validation with fresh phishing and legitimate URL feeds is required.
+- The system analyses URL characteristics; it does not inspect destination webpage content.
+- Direct navigation warnings may appear after navigation has started.
 - Rate limiting uses in-memory storage.
-- HTTPS deployment and production security hardening are still required.
-- The system analyses URL characteristics; it does not inspect destination webpages.
+- Further production security hardening and model monitoring are recommended.
 
 ## Future Improvements
 
